@@ -1,69 +1,68 @@
-<svg width="680" height="710" viewBox="0 0 680 710" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Broken Screen Detection: ResNet18 training internals</title>
-<desc>Each image is resized and normalized into a tensor, passed through a frozen pretrained ResNet18 backbone, then through a new fully connected head with two outputs. A weighted cross entropy loss compares the prediction to the label, and the Adam optimizer updates only the new head's weights. This zero grad, forward, loss, backward, step loop repeats every epoch.</desc>
+<svg width="720" height="926" viewBox="0 0 720 926" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Broken Screen Detector v2: AI architecture</title>
+<desc>Each image is augmented, resized and normalized, passed through a frozen ResNet18, a trainable last block and a new 3 output head. A class weighted cross entropy loss and the Adam optimizer update only layer4 and the head. After each epoch the model is evaluated on own real photos and the best one is saved.</desc>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-<rect width="680" height="710" fill="#FFFFFF"/>
-
-<text x="340" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="500" fill="#2C2C2A">Broken Screen Detection</text>
-<text x="340" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5F5E5A">AI architecture: inside train.py's training loop</text>
-
-<g transform="translate(0,50)">
-
-<rect x="180" y="30" width="320" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
-<text x="340" y="50" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Input image</text>
-<text x="340" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444441">From the train or val folder</text>
-
-<line x1="340" y1="86" x2="340" y2="120" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="120" width="320" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
-<text x="340" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">transforms.Compose</text>
-<text x="340" y="158" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444441">Resize, then normalize to a tensor</text>
-
-<line x1="340" y1="176" x2="340" y2="210" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="210" width="320" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="340" y="230" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">ResNet18 backbone</text>
-<text x="340" y="248" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Pretrained, weights frozen</text>
-
-<line x1="340" y1="266" x2="340" y2="300" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="300" width="320" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
-<text x="340" y="320" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#26215C">New FC head</text>
-<text x="340" y="338" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3C3489">2 outputs: damaged, intact</text>
-
-<line x1="340" y1="356" x2="340" y2="390" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="390" width="320" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-<text x="340" y="410" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#412402">CrossEntropyLoss</text>
-<text x="340" y="428" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#633806">Weighted by class_weight tensor</text>
-
-<line x1="340" y1="446" x2="340" y2="480" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="480" width="320" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-<text x="340" y="500" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#412402">Adam optimizer</text>
-<text x="340" y="518" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#633806">Updates only the new head's weights</text>
-
-<path d="M500 508 L560 508 L560 148 L500 148" fill="none" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
-<text x="568" y="322" font-family="sans-serif" font-size="12" fill="#444441">repeats</text>
-<text x="568" y="338" font-family="sans-serif" font-size="12" fill="#444441">each epoch</text>
-
-</g>
-
-<!-- Legend -->
-<line x1="30" y1="640" x2="650" y2="640" stroke="#D3D1C7" stroke-width="0.5"/>
-<rect x="120" y="655" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
-<text x="140" y="666" font-family="sans-serif" font-size="12" fill="#444441">Data prep</text>
-
-<rect x="260" y="655" width="14" height="14" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="280" y="666" font-family="sans-serif" font-size="12" fill="#444441">Frozen network</text>
-
-<rect x="420" y="655" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
-<text x="440" y="666" font-family="sans-serif" font-size="12" fill="#444441">Trainable layer</text>
-
-<rect x="560" y="655" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-<text x="580" y="666" font-family="sans-serif" font-size="12" fill="#444441">Training step</text>
+<rect width="720" height="926" fill="#FFFFFF"/>
+<text x="360" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="500" fill="#2C2C2A">Broken Screen Detector v2</text>
+<text x="360" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5F5E5A">AI architecture: inside train.py's training loop</text>
+<rect x="150" y="80" width="420" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360.0" y="102" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">Input image</text>
+<text x="360.0" y="120" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">data/dataset/train and val: black, broken, content</text>
+<line x1="360" y1="132" x2="360" y2="156" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="156" width="420" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360.0" y="178" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">Augmentation (train only)</text>
+<text x="360.0" y="196" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Random crop, rotation, brightness, flip</text>
+<line x1="360" y1="208" x2="360" y2="232" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="232" width="420" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360.0" y="254" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">transforms.Compose</text>
+<text x="360.0" y="272" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Resize 224 x 224, normalize with ImageNet stats</text>
+<line x1="360" y1="284" x2="360" y2="308" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="308" width="420" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="360.0" y="330" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">ResNet18 frozen layers</text>
+<text x="360.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444441">conv1, layer1 to layer3, BatchNorm kept fixed</text>
+<line x1="360" y1="360" x2="360" y2="384" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="384" width="420" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="360.0" y="406" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#04342C">layer4 (trainable)</text>
+<text x="360.0" y="424" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#085041">Last block, fine-tuned, learning rate 1e-4</text>
+<line x1="360" y1="436" x2="360" y2="460" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="460" width="420" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="360.0" y="482" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#04342C">New FC head</text>
+<text x="360.0" y="500" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#085041">3 outputs: black, broken, content. Rate 1e-3</text>
+<line x1="360" y1="512" x2="360" y2="536" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="536" width="420" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="360.0" y="558" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#26215C">CrossEntropyLoss</text>
+<text x="360.0" y="576" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3C3489">Weighted by class counts, rare class counts more</text>
+<line x1="360" y1="588" x2="360" y2="612" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="612" width="420" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="360.0" y="634" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#26215C">Adam optimizer</text>
+<text x="360.0" y="652" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3C3489">Backward pass, then step on layer4 and head</text>
+<line x1="360" y1="664" x2="360" y2="688" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="688" width="420" height="52" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="360.0" y="710" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">Evaluate each epoch</text>
+<text x="360.0" y="728" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#712B13">Accuracy on my own real photos</text>
+<line x1="360" y1="740" x2="360" y2="764" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="150" y="764" width="420" height="52" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="360.0" y="786" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#412402">model.pth + classes.json</text>
+<text x="360.0" y="804" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#633806">Saved when the real-photo score is the best so far</text>
+<path d="M570 638.0 L620 638.0 L620 182.0 L572 182.0" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="628" y="404.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">repeats</text>
+<text x="628" y="420.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">each epoch</text>
+<text x="628" y="436.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">(10 epochs)</text>
+<line x1="30" y1="846" x2="690" y2="846" stroke="#D3D1C7" stroke-width="0.5"/>
+<rect x="60" y="866" width="14" height="14" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="80" y="877" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Data prep</text>
+<rect x="260" y="866" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="280" y="877" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Frozen network</text>
+<rect x="470" y="866" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="490" y="877" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Trainable layer</text>
+<rect x="60" y="892" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="80" y="903" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Training step</text>
+<rect x="260" y="892" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="280" y="903" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Evaluation</text>
+<rect x="470" y="892" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="490" y="903" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Saved artifact</text>
 </svg>

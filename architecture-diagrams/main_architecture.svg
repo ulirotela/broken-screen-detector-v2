@@ -1,66 +1,63 @@
-<svg width="680" height="710" viewBox="0 0 680 710" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Broken Screen Detection: main architecture</title>
-<desc>download_data.py pulls raw images, build_dataset.py splits them into train and validation folders, train.py fine-tunes a ResNet18 and saves model.pth, and main.py loads that file into a FastAPI endpoint that classifies a new photo as damaged or intact with a confidence score.</desc>
+<svg width="720" height="840" viewBox="0 0 720 840" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Broken Screen Detector v2: main architecture</title>
+<desc>prepare_data.py builds a 3 class dataset from public, synthetic and own photos, train.py fine-tunes ResNet18 and saves model.pth, and main.py serves a FastAPI endpoint used by a phone web page. Black or broken results trigger an email alert.</desc>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-<rect width="680" height="710" fill="#FFFFFF"/>
-
-<text x="340" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="500" fill="#2C2C2A">Broken Screen Detection</text>
-<text x="340" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5F5E5A">Main architecture: data to prediction</text>
-
-<g transform="translate(0,50)">
-
-<rect x="180" y="30" width="320" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="340" y="50" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">download_data.py</text>
-<text x="340" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Downloads the raw phone screen images</text>
-
-<line x1="340" y1="86" x2="340" y2="120" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="120" width="320" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="340" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">build_dataset.py</text>
-<text x="340" y="158" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Splits images into train and val folders</text>
-
-<line x1="340" y1="176" x2="340" y2="210" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="210" width="320" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
-<text x="340" y="230" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#26215C">train.py</text>
-<text x="340" y="248" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3C3489">Fine-tunes ResNet18 on the split data</text>
-
-<line x1="340" y1="266" x2="340" y2="300" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="300" width="320" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-<text x="340" y="320" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#412402">model.pth</text>
-<text x="340" y="338" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#633806">Saved weights after training finishes</text>
-
-<line x1="340" y1="356" x2="340" y2="390" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-<rect x="180" y="390" width="320" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="340" y="410" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">main.py (FastAPI)</text>
-<text x="340" y="428" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Loads model.pth, serves /predict</text>
-
-<line x1="340" y1="446" x2="340" y2="480" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="345" y="470" font-family="sans-serif" font-size="12" fill="#444441">new photo uploaded</text>
-
-<rect x="180" y="480" width="320" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
-<text x="340" y="500" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Prediction response</text>
-<text x="340" y="518" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444441">Damaged or intact, with confidence</text>
-
-</g>
-
-<!-- Legend -->
-<line x1="30" y1="640" x2="650" y2="640" stroke="#D3D1C7" stroke-width="0.5"/>
-<rect x="100" y="655" width="14" height="14" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="120" y="666" font-family="sans-serif" font-size="12" fill="#444441">Script / API step</text>
-
-<rect x="280" y="655" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
-<text x="300" y="666" font-family="sans-serif" font-size="12" fill="#444441">Model training</text>
-
-<rect x="430" y="655" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-<text x="450" y="666" font-family="sans-serif" font-size="12" fill="#444441">Saved artifact</text>
-
-<rect x="570" y="655" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
-<text x="590" y="666" font-family="sans-serif" font-size="12" fill="#444441">Result</text>
+<rect width="720" height="840" fill="#FFFFFF"/>
+<text x="360" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="500" fill="#2C2C2A">Broken Screen Detector v2</text>
+<text x="360" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5F5E5A">Main architecture: data to phone alert</text>
+<text x="30" y="84" text-anchor="start" font-family="sans-serif" font-size="12" font-weight="500" fill="#5F5E5A">Training (on my computer)</text>
+<rect x="160" y="95" width="400" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="360.0" y="117" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#04342C">Data sources</text>
+<text x="360.0" y="135" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#085041">Roboflow, synthetic images, my own phone photos</text>
+<line x1="360" y1="151" x2="360" y2="185" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="160" y="185" width="400" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360.0" y="207" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">prepare_data.py</text>
+<text x="360.0" y="225" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Fixes rotation, splits in blocks of 3, makes 3 classes</text>
+<line x1="360" y1="241" x2="360" y2="275" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="160" y="275" width="400" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="360.0" y="297" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#26215C">train.py</text>
+<text x="360.0" y="315" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#3C3489">Fine-tunes ResNet18, keeps best on my own photos</text>
+<line x1="360" y1="331" x2="360" y2="365" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="160" y="365" width="400" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="360.0" y="387" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#412402">model.pth + classes.json</text>
+<text x="360.0" y="405" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#633806">Saved weights and class names</text>
+<line x1="30" y1="446" x2="690" y2="446" stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text x="30" y="465" text-anchor="start" font-family="sans-serif" font-size="12" font-weight="500" fill="#5F5E5A">Serving (Docker on Render, or my computer)</text>
+<rect x="160" y="475" width="400" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360.0" y="497" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">static/index.html (phone)</text>
+<text x="360.0" y="515" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">Camera photo, resized to 1024 px in the browser</text>
+<line x1="360" y1="531" x2="360" y2="565" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="368" y="553" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">photo (JPEG)</text>
+<rect x="160" y="565" width="400" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360.0" y="587" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#042C53">main.py (FastAPI)</text>
+<text x="360.0" y="605" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0C447C">POST /predict, returns a probability per class</text>
+<path d="M560 393 L610 393 L610 593 L562 593" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="618" y="490" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">loaded at</text>
+<text x="618" y="506" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">startup</text>
+<line x1="300" y1="621" x2="220" y2="665" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="420" y1="621" x2="500" y2="665" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="90" y="665" width="260" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="220.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Result on the phone</text>
+<text x="220.0" y="705" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444441">Content, black or broken + confidence</text>
+<rect x="370" y="665" width="260" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="500.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">emailer.py</text>
+<text x="500.0" y="705" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#712B13">Black or broken: email with photo</text>
+<text x="500" y="745" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F5E5A">alert only if confidence is 60% or more, max 10 emails per hour</text>
+<line x1="30" y1="770" x2="690" y2="770" stroke="#D3D1C7" stroke-width="0.5"/>
+<rect x="60" y="790" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="80" y="801" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Data</text>
+<rect x="260" y="790" width="14" height="14" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="280" y="801" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Code / API step</text>
+<rect x="470" y="790" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="490" y="801" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Model training</text>
+<rect x="60" y="816" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="80" y="827" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Saved artifact</text>
+<rect x="260" y="816" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="280" y="827" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Alert email</text>
+<rect x="470" y="816" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="490" y="827" text-anchor="start" font-family="sans-serif" font-size="12" fill="#444441">Result</text>
 </svg>
