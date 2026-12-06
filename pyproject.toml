@@ -1,0 +1,28 @@
+[project]
+name = "broken-screen-detection"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Uli Rotela", email = "ulirotela@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.141.1",
+    "huggingface-hub>=2.6.0",
+    "pillow>=12.3.0",
+    "pillow-heif>=0.18.0",
+    "python-dotenv>=1.2.3",
+    "python-multipart>=0.0.32",
+    "roboflow>=1.4.1",
+    "torch>=2.13.0",
+    "torchvision>=0.28.0",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[project.scripts]
+broken-screen-detection = "broken_screen_detection:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
